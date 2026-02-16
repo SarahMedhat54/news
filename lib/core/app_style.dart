@@ -13,4 +13,10 @@ abstract final class AppTextStyles {
     fontWeight: FontWeight.w500,
     fontSize: 16,
   );
+  static const TextStyle gray12Medium = TextStyle(
+    color: AppColors.gray,
+    fontWeight: FontWeight.w500,
+    fontSize: 12,
+  );
+
 }
