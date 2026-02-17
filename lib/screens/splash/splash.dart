@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:news/core/app_colors.dart';
+import 'package:news/screens/category/category.dart';
 
 class Splash extends StatefulWidget {
   const Splash({super.key});
@@ -15,6 +16,7 @@ class _SplashState extends State<Splash> {
   void initState() {
     super.initState();
     Timer(Duration(seconds: 2), () {
+      Navigator.push(context, MaterialPageRoute(builder: (context) => Category(),));
       // Navigator.pushNamed(context, Onboarding.routeName);
 
       // Navigator.pushNamed(context, Main.routeName);

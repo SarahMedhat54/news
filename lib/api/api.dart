@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 
 
@@ -22,7 +24,8 @@ abstract final class ApiManager {
       "category": categoryName,
     });
     print(
-        "loadSources:response.statusCode= ${response.statusCode} response: ${response.data}");
+        "loadSources:response.statusCode= ${response
+            .statusCode} response: ${response.data}");
     if (response.statusCode! >= 200 && response.statusCode! < 300) {
       Map json = response.data;
       SourcesResponse sourcesResponse = SourcesResponse.fromJson(json);
@@ -42,5 +45,25 @@ abstract final class ApiManager {
       return articleResponse.articles!;
     }
     throw "Something went wrong please try again later";
+  }
+
+
+  // ميثود البحث باستخدام Dio
+  static Future<List<Article>> searchNews(String query) async
+  {
+    final dio = Dio();
+    Response response = await dio.get(
+      "$baseurl$articlesEndPoint",
+      queryParameters: {
+        "apiKey": apiKey,
+        "q": query,
+      },
+    );
+    if (response.statusCode! >= 200 && response.statusCode! < 300) {
+      ArticlesResponse articleResponse = ArticlesResponse.fromJson(
+          response.data);
+      return articleResponse.articles ?? [];
+    }
+    throw "Something went wrong while searching";
   }
 }

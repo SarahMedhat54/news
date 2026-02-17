@@ -18,19 +18,22 @@ class DetailsNews extends StatelessWidget {
         leading: DrowerScreen(),
       ),
       body:SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(article.title ?? "", style: AppTextStyles.black16Medium),
-            const SizedBox(height: 10),
-            Text("By: ${article.author ?? "Unknown"}", style: AppTextStyles.white16Medium),
-            const SizedBox(height: 20),
-            Text(
-              article.content ?? article.description ?? "No Content Available",
-              style: const TextStyle(fontSize: 16, height: 1.6, color: Colors.black87),
-            ),
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(article.title ?? "", style: AppTextStyles.black16Medium),
+              const SizedBox(height: 10),
+              Text("By: ${article.author ?? "Unknown"}", style: AppTextStyles.white16Medium),
+              const SizedBox(height: 20),
+              Text(
+                article.content ?? article.description ?? "No Content Available",
+                style: const TextStyle(fontSize: 16, height: 1.6, color: Colors.black87),
+              ),
 
-          ],
+            ],
+          ),
         ),
       ),
     );

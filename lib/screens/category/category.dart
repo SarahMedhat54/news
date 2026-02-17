@@ -14,7 +14,9 @@ class Category extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.black,
       appBar: AppBar(
+        backgroundColor: AppColors.black,
         title: Text("Home"),
       ),
       drawer: DrowerScreen(),
